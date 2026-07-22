@@ -287,7 +287,7 @@
         <div class="header">
             <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
             <h1>🤖 Abhi-AI Pro</h1>
-            <p>Chat with Claude AI</p>
+            <p>Chat with Deepseek AI</p>
         </div>
 
         <!-- Setup Section -->
@@ -300,7 +300,7 @@
             <input 
                 type="password" 
                 id="apiKeyInput" 
-                placeholder="sk-ant-xxxxxxxxxxxxx" 
+                placeholder="sk-or-v1-xxxxxxxxxxxxx" 
                 required
             >
             <button onclick="startChat()">✅ Connect</button>
@@ -337,8 +337,8 @@
                 return;
             }
 
-            if (!keyInput.startsWith('sk-ant-')) {
-                setupError.textContent = "❌ API key 'sk-ant-' se start hona chahiye!";
+            if (!keyInput.startsWith('sk-or-v1-')) {
+                setupError.textContent = "❌ API key 'sk-or-v1-' se start hona chahiye!";
                 setupError.style.display = 'block';
                 return;
             }
@@ -352,7 +352,7 @@
             document.getElementById('logoutBtn').classList.add('show');
 
             // Add welcome message
-            addMessage("👋 Namaste! Main Abhi hoon, Claude AI. Kuch bhi pooch sakte ho!", 'ai');
+            addMessage("👋 Namaste! Main Abhi hoon, Deepseek AI. Kuch bhi pooch sakte ho!", 'ai');
             conversationHistory = [];
         }
 
@@ -404,7 +404,7 @@
                         'anthropic-version': '2023-06-01'
                     },
                     body: JSON.stringify({
-                        model: "claude-3-5-sonnet-20241022",
+                        model: "deepseek-v4-pro",
                         max_tokens: 1024,
                         messages: conversationHistory
                     })
