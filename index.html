@@ -294,8 +294,8 @@
         <div class="setup-section active" id="setupSection">
             <h2>🔑 API Key Setup</h2>
             <p>
-                Apna Anthropic API key enter karo. 
-                <a href="https://console.anthropic.com/api/keys" target="_blank">👉 Key banao yahan</a>
+                Apna DeepSeek API key enter karo. 
+                <a href="https://platform.deepseek.com/api_keys" target="_blank">👉 Key banao yahan</a>
             </p>
             <input 
                 type="password" 
@@ -387,7 +387,7 @@
             // Add to conversation history
             conversationHistory.push({
                 role: "user",
-                content: userInput
+                content: userMessage
             });
 
             // Show loading
@@ -395,18 +395,17 @@
             addLoadingMessage(loadingId);
 
             try {
-                // Call Anthropic API
-                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                // Call DeepSeek API
+                const response = await fetch('https://api.deepseek.com/chat/completions', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'x-api-key': apiKey,
-                        'anthropic-version': '2023-06-01'
+                        'Authorization': `Bearer ${apiKey}`
                     },
                     body: JSON.stringify({
-                        model: "deepseek-v4-pro",
-                        max_tokens: 1024,
-                        messages: conversationHistory
+                        model: "deepseek-chat",
+                        messages: conversationHistory,
+                        max_tokens: 1024
                     })
                 });
 
@@ -425,7 +424,7 @@
                     return;
                 }
 
-                const aiMessage = data.content[0].text;
+                const aiMessage = data.choices[0].message.content;
                 addMessage(aiMessage, 'ai');
 
                 // Add to conversation history
