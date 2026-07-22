@@ -384,10 +384,10 @@
             document.getElementById('userInput').value = '';
             document.getElementById('userInput').focus();
 
-            // Add to conversation history
+            // Add to conversation history - FIXED: Changed 'userMessage' to 'userInput'
             conversationHistory.push({
                 role: "user",
-                content: userMessage
+                content: userInput
             });
 
             // Show loading

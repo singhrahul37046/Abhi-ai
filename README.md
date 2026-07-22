@@ -1,20 +1,30 @@
-# Abhi-ai.pro 🤖
+# Abhi-AI Pro 🤖
 
-**Ek powerful AI chatbot jo Claude AI ko use karta hai - API key runtime mein daal sakte ho!**
+**Ek powerful AI chatbot jo DeepSeek AI ko use karta hai - API key runtime mein daal sakte ho!**
 
 ## ✨ Features
 
 - ✅ **No Hardcoded API Keys** - Code mein API key safe nahi padta
-- ✅ **Interactive CLI** - Terminal mein directly chat karo
-- ✅ **Claude 3.5 Sonnet** - Latest AI model
-- ✅ **Easy Setup** - Sirf 2 commands!
+- ✅ **Interactive Web Chat** - Browser mein directly chat karo
+- ✅ **DeepSeek Chat Model** - Latest AI model
+- ✅ **Easy Setup** - Sirf API key dalo aur chat karo!
 - ✅ **Error Handling** - Safe aur stable
+- ✅ **Conversation History** - Pichla context yaad rehta hai
 
 ## 🚀 Quick Start
 
-### Step 1: Prerequisites Install Karo
+### Option 1: Web Interface (GitHub Pages) 🌐
+
+1. **Go to:** [Abhi-AI Pro Live](https://singhrahul37046.github.io/Abhi-ai/)
+2. **Get API Key:** https://platform.deepseek.com/api_keys se copy karo
+3. **Paste Key:** Web interface mein daal do
+4. **Start Chatting:** Aur chat karo!
+
+### Option 2: Terminal/CLI (Node.js) 💻
+
+#### Prerequisites Install Karo
 Teri machine mein ye hona chahiye:
-- **Node.js** (version 14+) - [Download karo](https://nodejs.org/)
+- **Node.js** (version 24+) - [Download karo](https://nodejs.org/)
 - **npm** (Node ke saath aata hai)
 
 Check karne ke liye:
@@ -23,48 +33,39 @@ node --version
 npm --version
 ```
 
-### Step 2: Repo Clone Karo
-```bash
-git clone https://github.com/singhrahul37046/Abhi-ai.pro.git
-cd Abhi-ai.pro
-```
+#### Setup Steps
 
-### Step 3: Dependencies Install Karo
 ```bash
+# Step 1: Repo clone karo
+git clone https://github.com/singhrahul37046/Abhi-ai.git
+cd Abhi-ai
+
+# Step 2: Dependencies install karo
 npm install
-```
-Ye command package.json se sab packages download karega (~30 MB)
 
-### Step 4: API Key Setup Karo
-
-1. Go to: https://console.anthropic.com/api/keys
-2. "Create new key" par click karo
-3. Key copy karo (starting with `sk-ant-`)
-
-### Step 5: App Run Karo
-```bash
+# Step 3: App run karo
 npm start
 ```
 
-### Step 6: Chat Karna Start Karo
+#### Chat Karna Start Karo
 
 ```
-🔑 Apna Anthropic API key enter karo:
-> sk-ant-xxxxxxxxxxxxx
+🔑 Apna DeepSeek API key enter karo:
+> sk-or-v1-xxxxxxxxxxxxx
 
-⏳ Connecting to Claude AI...
+⏳ Connecting to DeepSeek AI...
 ✅ Successfully connected!
 
 👤 Tum: Namaste! Tum kaun ho?
 ⏳ Soch raha hoon...
 
-🤖 Abhi: Namaste! Main Claude AI hoon, Anthropic ka...
+🤖 Abhi: Namaste! Main DeepSeek AI hoon, Deepseek ka banaya hua model...
 ```
 
-## 💬 Commands
+## 💬 Commands (CLI mein)
 
 | Command | Action |
-|---------|--------|
+|---------|---------|
 | `exit` | App close karo |
 | `quit` | App close karo |
 | `q` | App close karo |
@@ -72,30 +73,30 @@ npm start
 ## 🔐 Security Tips
 
 - ⚠️ **API key code mein KABHI paste mat karo**
-- ✅ Terminal prompt mein key enter karo
+- ✅ Terminal prompt ya web interface mein key enter karo
 - 🔒 Key public nahi karna
-- 💰 Monthly limit set kar sake ho Anthropic console se
+- 💰 API usage limit set kar sake ho DeepSeek console se
 
-## 📊 API Usage
+## 📊 API Usage (DeepSeek)
 
-- **Model**: Claude 3.5 Sonnet (Latest)
-- **Price**: ~$3 per 1M input tokens, ~$15 per 1M output tokens
-- **Limit**: Tum set kar sakte ho
+- **Model**: deepseek-chat
+- **Max Tokens**: 1024 per request
+- **Pricing**: Check karo [DeepSeek Pricing](https://platform.deepseek.com/pricing)
+- **Rate Limits**: API documentation mein check karo
 
 ## 🛠️ Troubleshooting
 
-### Error: "Module not found"
-```bash
-npm install
-```
-Phir se try karo.
+### Error: "Network Error" or "Failed to fetch"
+- Internet connection check karo
+- API key sahi se copy kiya?
+- DeepSeek API status check karo: https://platform.deepseek.com/status
 
 ### Error: "API key invalid"
-- Key sahi se copy kiya?
-- Key valid hai? (console.anthropic.com par check karo)
-- Internet connection check karo
+- Key sahi se copy kiya? (`sk-or-v1-` se start hona chahiye)
+- Key valid hai? (https://platform.deepseek.com/api_keys par check karo)
+- Key ko accidentally modify to nahi kiya?
 
-### App nahi chal raha?
+### App nahi chal raha? (CLI)
 ```bash
 # Fresh install try karo
 rm -rf node_modules package-lock.json
@@ -103,10 +104,24 @@ npm install
 npm start
 ```
 
+### CORS Error on Web?
+- Browser console mein error check karo
+- Apna DeepSeek API key sahi diya?
+- DeepSeek API endpoint accessible hai?
+
 ## 📚 Aur sikhne ke liye
 
-- [Anthropic Documentation](https://docs.anthropic.com/)
-- [Claude Models](https://docs.anthropic.com/claude/reference/getting-started-with-the-api)
+- [DeepSeek Documentation](https://platform.deepseek.com/docs)
+- [DeepSeek Models](https://platform.deepseek.com/docs/models)
+- [API Reference](https://platform.deepseek.com/docs/api/overview)
+
+## 🎯 Features In Progress
+
+- [ ] Chat history save karna
+- [ ] Multiple conversation threads
+- [ ] Model selection options
+- [ ] Custom system prompts
+- [ ] Export chat as PDF
 
 ## 📝 License
 
@@ -119,3 +134,7 @@ MIT License - Free aur open source!
 ---
 
 **Made with ❤️ for AI lovers!**
+
+### 🐛 Bugs ya suggestions?
+
+[Create an issue](https://github.com/singhrahul37046/Abhi-ai/issues) par submit karo!
