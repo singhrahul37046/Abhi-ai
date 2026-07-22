@@ -1,17 +1,8 @@
-const Anthropic = require("@anthropic-ai/sdk");
+const axios = require("axios");
 const readline = require("readline");
 
 // Global variables
 let apiKey = "";
-let client = null;
-
-// Initialize API client with user's API key
-function initializeClient(key) {
-  apiKey = key;
-  client = new Anthropic({
-    apiKey: apiKey,
-  });
-}
 
 // Get API key from user via terminal
 function getAPIKeyFromUser() {
@@ -22,7 +13,7 @@ function getAPIKeyFromUser() {
     });
 
     rl.question(
-      "\n🔑 Apna Anthropic API key enter karo (https://console.anthropic.com/api/keys se copy karo):\n> ",
+      "\n🔑 Apna DeepSeek API key enter karo (https://platform.deepseek.com/api_keys se copy karo):\n> ",
       (answer) => {
         rl.close();
         resolve(answer.trim());
@@ -31,23 +22,32 @@ function getAPIKeyFromUser() {
   });
 }
 
-// Chat function to send message to Claude
+// Chat function to send message to DeepSeek AI
 async function chat(userMessage) {
   try {
-    const message = await client.messages.create({
-      model: "claude-3-5-sonnet-20241022",
-      max_tokens: 1024,
-      messages: [
-        {
-          role: "user",
-          content: userMessage,
+    const response = await axios.post(
+      "https://api.deepseek.com/chat/completions",
+      {
+        model: "deepseek-chat",
+        messages: [
+          {
+            role: "user",
+            content: userMessage,
+          },
+        ],
+        max_tokens: 1024,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
         },
-      ],
-    });
+      }
+    );
 
-    return message.content[0].type === "text" ? message.content[0].text : "";
+    return response.data.choices[0].message.content;
   } catch (error) {
-    if (error.status === 401) {
+    if (error.response && error.response.status === 401) {
       return "❌ API key invalid hai! Sahi key daal ke dubara try karo.";
     }
     return `Error: ${error.message}`;
@@ -68,8 +68,8 @@ async function main() {
     process.exit(1);
   }
 
-  console.log("⏳ Connecting to Claude AI...");
-  initializeClient(key);
+  apiKey = key;
+  console.log("⏳ Connecting to DeepSeek AI...");
   console.log("✅ Successfully connected!\n");
 
   // Step 2: Interactive chat loop
@@ -101,7 +101,7 @@ async function main() {
 
       try {
         console.log("⏳ Soch raha hoon...\n");
-        const response = await chat(userMessage);
+        const response = await chat(userInput);
         console.log(`🤖 Abhi: ${response}\n`);
       } catch (error) {
         console.error(`❌ Error: ${error.message}\n`);
