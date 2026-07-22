@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "description": "AI chatbot with dynamic API key input",
   "main": "app.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "start": "node app.js",
     "dev": "node app.js"
   },
-  "keywords": ["ai", "chatbot", "anthropic"],
+  "keywords": ["ai", "chatbot", "deepseek"],
   "author": "singhrahul37046",
   "license": "MIT",
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.24.3"
+    "axios": "^1.7.0"
   }
 }
